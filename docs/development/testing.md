@@ -37,7 +37,7 @@ checks each step:
 | Lab | runs all eleven experiments and checks that each returns results without an error; adds a resource plan to the scenario and checks that Build shows it |
 | Settings, theme | shows the settings, switches to the dark theme and back |
 
-The same run writes the guide's screenshots (`target/studio-tour/`). `ScenarioModelTest` (module `iquantum-gui`)
+`ScenarioModelTest` (module `iquantum-gui`)
 checks that every shipped scenario passes through Studio's builder unchanged.
 
 ## Every example

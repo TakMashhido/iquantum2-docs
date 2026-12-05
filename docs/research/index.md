@@ -1,8 +1,7 @@
 # Research
 
 iQuantum2 is evaluated in ten experiments and five case studies against iQuantum, NetSquid, SeQUeNCe, QuNetSim,
-Stim, PyMatching 2, Qiskit Aer and analytic theory. Each experiment recorded its raw data, and the tables and figures
-on these pages are drawn from those records ([Reproducibility](reproducibility.md)).
+Stim, PyMatching 2, Qiskit Aer and analytic theory. The [Reproducibility](reproducibility.md) page lists the environment and the versions of every compared tool.
 
 <figure markdown>
 ![Validation map](../assets/diagrams/validation_map.svg){ .iq-figure }

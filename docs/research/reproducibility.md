@@ -5,12 +5,11 @@ and 16 GB of memory, under OpenJDK 25.0.4 and Python 3.13. The compared tools we
 QuNetSim 0.1.3, Stim 1.16.0, PyMatching 2.4.0 and Qiskit 2.6.2 with Qiskit Aer 0.18.4.
 
 - **Seeds** are fixed in every experiment; QEC results are identical for any number of threads.
-- **Provenance**: every figure records the raw data it was drawn from and the transformations applied to it.
 - **Environment**: each experiment records the CPU, Java and package versions it was measured with.
 - **Timing** varies between machines and runs; compare ratios measured on the same machine.
 
-The benchmark suite that compared iQuantum2 with the other tools is not part of the 2.0.0 release; the tables and
-figures on these pages are its recorded outputs. The case studies, by contrast, are examples that ship with
+The benchmark suite that compared iQuantum2 with the other tools is not part of the 2.0.0 release; the results on these
+pages are its recorded outputs. The case studies, by contrast, are examples that ship with
 iQuantum2, and anyone can run them:
 
 ```bash
