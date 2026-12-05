@@ -140,8 +140,6 @@ bin/iquantum2 run QPUTwinHybridExample    # a cloud + twin variational loop
 To use a QPUTwin on another machine (or QPUTwin's own Docker Compose stack), set `QPUTWIN_URL=http://<host>:8000`.
 If it requires an API key, set `QPUTWIN_API_KEY`; it is sent as `Authorization: Bearer <key>`.
 
-QPUTwin targets Linux. On Windows, if `setup.cmd` reports that QPUTwin could not be installed natively, set it up
-in WSL2 instead: clone iQuantum2 there, run `./setup.sh` and `bin/iquantum2 qputwin start`, and set
-`QPUTWIN_URL=http://localhost:8000` on the Windows side. WSL2 forwards the port, so Studio and the launcher on
-Windows use the twins in WSL2. QPUTwin's own
+QPUTwin runs natively on Linux, macOS and Windows, so iQuantum2 starts it by itself on all three. A QPUTwin elsewhere
+is only needed to share one QPUTwin between machines. QPUTwin's own
 documentation is at <https://koustavmondal.com/qputwin-docs/>.

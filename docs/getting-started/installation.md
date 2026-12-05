@@ -11,32 +11,45 @@ brings its own Java runtime, iQuantum2 Studio, the command-line launcher with al
 calibration data and QPUTwin, so nothing else needs to be installed.
 
 === "Windows"
-    Run `iQuantum2-2.0.0-windows-x64.exe`. It installs into `C:\Program Files\iQuantum2` and puts **iQuantum2 Studio**
+    Run `iQuantum-2.0.0-windows-x64.exe`. It installs into `C:\Program Files\iQuantum2` and puts **iQuantum2 Studio**
     in the Start menu and on the desktop. The command-line launcher is `iquantum2.exe` in the same folder:
     ```bat
     "C:\Program Files\iQuantum2\iquantum2.exe" list
     ```
     Remove it in **Settings → Apps → Installed apps**.
+=== "macOS"
+    Download `iQuantum-2.0.0-macos-arm64.dmg` for Apple Silicon (M1 and later) or `iQuantum-2.0.0-macos-x64.dmg` for
+    Intel Macs, open it and drag **iQuantum2 Studio** to Applications. The command-line launcher is inside the app:
+    ```bash
+    "/Applications/iQuantum2 Studio.app/Contents/MacOS/iquantum2" list
+    sudo ln -s "/Applications/iQuantum2 Studio.app/Contents/MacOS/iquantum2" /usr/local/bin/iquantum2   # optional
+    ```
+    Remove it by moving the app to the Bin.
 === "Debian, Ubuntu"
     ```bash
-    sudo apt install ./iquantum2_2.0.0_amd64.deb
+    sudo apt install ./iquantum_2.0.0_amd64.deb
     iquantum2-studio        # or open iQuantum2 Studio from the applications menu
     iquantum2 list
     ```
-    It installs into `/opt/iquantum2`; `sudo apt remove iquantum2` removes it.
+    It installs into `/opt/iquantum2`; `sudo apt remove iquantum` removes it.
 === "Other Linux"
     ```bash
-    chmod +x iQuantum2-2.0.0-x86_64.AppImage
-    ./iQuantum2-2.0.0-x86_64.AppImage            # iQuantum2 Studio
-    ./iQuantum2-2.0.0-x86_64.AppImage list       # any iquantum2 command
+    chmod +x iQuantum-2.0.0-x86_64.AppImage
+    ./iQuantum-2.0.0-x86_64.AppImage             # iQuantum2 Studio
+    ./iQuantum-2.0.0-x86_64.AppImage list        # any iquantum2 command
     ```
     Where FUSE is not available (in some containers), set `APPIMAGE_EXTRACT_AND_RUN=1`.
 
 The installed launcher takes the same commands as `bin/iquantum2`, and `JAVA_OPTS` and the QPUTwin settings work the
-same way. An installed iQuantum2 keeps its own files in a per-user folder: `%LOCALAPPDATA%\iQuantum2` on Windows and
-`~/.local/share/iquantum2` on Linux (set `IQUANTUM2_HOME` to use another one). The folder holds the outputs of the
+same way. An installed iQuantum2 keeps its own files in a per-user folder: `%LOCALAPPDATA%\iQuantum2` on Windows,
+`~/Library/Application Support/iQuantum2` on macOS and `~/.local/share/iquantum2` on Linux (set `IQUANTUM2_HOME` to use
+another one). The folder holds the outputs of the
 examples, copies of the scenarios that you can edit, and QPUTwin with its Python environment, which is downloaded
 once, the first time a twin is used. `simulate` writes its report to `output/` in the folder you run it from.
+
+The installers are not code-signed yet. On Windows, SmartScreen asks you to confirm the first start (**More info →
+Run anyway**). On macOS, the first start is blocked once: open **System Settings → Privacy & Security** and click
+**Open Anyway** next to iQuantum2 Studio.
 
 To build iQuantum2 from source instead, use the setup script below.
 
@@ -94,9 +107,10 @@ Everything is logged to `output/setup.log`; when a step fails, the script prints
 script can be run again at any time: it only installs or rebuilds what is needed.
 
 !!! note "QPUTwin on Windows"
-    QPUTwin targets Linux. If it cannot be installed natively, `setup.cmd` says so and finishes without it: iQuantum2
-    works without twins. To use the twins, run `./setup.sh` and `bin/iquantum2 qputwin start` in a WSL2 clone, and
-    set `QPUTWIN_URL=http://localhost:8000` on the Windows side ([QPUTwin](../guide/qputwin.md#using-a-qputwin-elsewhere)).
+    QPUTwin runs natively on Windows, with all seven twins; WSL2 is not needed. If its installation fails, `setup.cmd`
+    says so and finishes without it, because iQuantum2 works without twins: run `setup.cmd` again once the problem is
+    fixed, or point `QPUTWIN_URL` at a QPUTwin that is already running
+    ([QPUTwin](../guide/qputwin.md#using-a-qputwin-elsewhere)).
 
 ## Manual installation
 
