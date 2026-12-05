@@ -1,8 +1,44 @@
 # Installation
 
-iQuantum2 installs natively, without Docker. One script per platform takes a fresh clone to a checked installation,
-including QPUTwin, the digital twins that come with iQuantum2. Maven need not be installed: the build uses the
-Maven Wrapper (`mvnw`).
+iQuantum2 installs natively, without Docker, in one of two ways: with an installer that includes everything, or from
+source, where one script per platform takes a fresh clone to a checked installation, including QPUTwin, the digital
+twins that come with iQuantum2. Maven need not be installed: the build uses the Maven Wrapper (`mvnw`).
+
+## Installers
+
+The quickest way is an installer from the [releases page](https://github.com/Cloudslab/iQuantum/releases). Each one
+brings its own Java runtime, iQuantum2 Studio, the command-line launcher with all 114 examples, the scenarios, the IBM
+calibration data and QPUTwin, so nothing else needs to be installed.
+
+=== "Windows"
+    Run `iQuantum2-2.0.0-windows-x64.exe`. It installs into `C:\Program Files\iQuantum2` and puts **iQuantum2 Studio**
+    in the Start menu and on the desktop. The command-line launcher is `iquantum2.exe` in the same folder:
+    ```bat
+    "C:\Program Files\iQuantum2\iquantum2.exe" list
+    ```
+    Remove it in **Settings → Apps → Installed apps**.
+=== "Debian, Ubuntu"
+    ```bash
+    sudo apt install ./iquantum2_2.0.0_amd64.deb
+    iquantum2-studio        # or open iQuantum2 Studio from the applications menu
+    iquantum2 list
+    ```
+    It installs into `/opt/iquantum2`; `sudo apt remove iquantum2` removes it.
+=== "Other Linux"
+    ```bash
+    chmod +x iQuantum2-2.0.0-x86_64.AppImage
+    ./iQuantum2-2.0.0-x86_64.AppImage            # iQuantum2 Studio
+    ./iQuantum2-2.0.0-x86_64.AppImage list       # any iquantum2 command
+    ```
+    Where FUSE is not available (in some containers), set `APPIMAGE_EXTRACT_AND_RUN=1`.
+
+The installed launcher takes the same commands as `bin/iquantum2`, and `JAVA_OPTS` and the QPUTwin settings work the
+same way. An installed iQuantum2 keeps its own files in a per-user folder: `%LOCALAPPDATA%\iQuantum2` on Windows and
+`~/.local/share/iquantum2` on Linux (set `IQUANTUM2_HOME` to use another one). The folder holds the outputs of the
+examples, copies of the scenarios that you can edit, and QPUTwin with its Python environment, which is downloaded
+once, the first time a twin is used. `simulate` writes its report to `output/` in the folder you run it from.
+
+To build iQuantum2 from source instead, use the setup script below.
 
 ## One command
 
