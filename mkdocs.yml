@@ -1,0 +1,158 @@
+# iQuantum2 documentation site
+#   pip install -r requirements.txt
+#   mkdocs serve      # live preview on http://127.0.0.1:8089
+#   mkdocs build      # static site in ./site
+site_name: iQuantum2
+site_url: https://koustavmondal.com/iquantum2-docs/
+repo_url: https://github.com/Cloudslab/iQuantum
+repo_name: Cloudslab/iQuantum
+edit_uri: ""
+site_description: >-
+  iQuantum2: a unified discrete-event toolkit for cloud, quantum, networked and fault-tolerant quantum computing,
+  with QPUTwin digital-twin backends, qubit-level quantum communication and security emulation, error correction,
+  and a ground-truth security audit. The successor of iQuantum, on CloudSim 7.
+dev_addr: 127.0.0.1:8089
+copyright: "© 2026 Koustav Kumar Mondal · Apache-2.0"
+
+theme:
+  name: material
+  language: en
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    logo: material/atom-variant
+    repo: material/source-repository
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+
+extra_css:
+  - stylesheets/extra.css
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+exclude_docs: |
+  /research/_tables/
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+plugins:
+  - search:
+      separator: '[\s\-,:!=\[\]()"/]+|(?!\b)(?=[A-Z][a-z])'
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  generator: false
+  social:
+    - icon: material/email
+      link: mailto:contact@koustavmondal.com
+      name: Contact
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - getting-started/index.md
+      - Installation: getting-started/installation.md
+      - Quick start: getting-started/quickstart.md
+      - Example catalogue: getting-started/examples.md
+  - Concepts:
+      - concepts/index.md
+      - Architecture: concepts/architecture.md
+      - One clock for every side: concepts/hybrid-simulation.md
+      - Quantum networks: concepts/quantum-networks.md
+      - Quantum communication: concepts/quantum-communication.md
+      - Security and the ground-truth audit: concepts/security.md
+      - Error correction and fault tolerance: concepts/error-correction.md
+      - Digital-twin backends: concepts/digital-twins.md
+  - User guide:
+      - guide/index.md
+      - Scenario files and PDF reports: guide/scenarios.md
+      - iQuantum2 Studio: guide/studio.md
+      - Hybrid simulations: guide/hybrid.md
+      - Quantum networks: guide/networks.md
+      - QKD and communication: guide/communication.md
+      - Security experiments: guide/security.md
+      - Error correction: guide/qec.md
+      - Fault tolerance: guide/fault-tolerance.md
+      - QPUTwin digital twins: guide/qputwin.md
+  - Research:
+      - research/index.md
+      - Contributions and novelty: research/contributions.md
+      - Successor validation: research/successor.md
+      - State-of-the-art comparison: research/comparison.md
+      - Physics validation: research/physics.md
+      - Stress and soak testing: research/stress.md
+      - Reproducibility: research/reproducibility.md
+      - Limitations: research/limitations.md
+  - Development:
+      - development/index.md
+      - Project layout: development/project-layout.md
+      - Testing: development/testing.md
+  - FAQ: faq.md
+  - Citation and license: citation.md
