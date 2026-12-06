@@ -14,6 +14,7 @@ networks and QKD links, with QPUTwin digital twins (bundled and started automati
 experiment can provide.</p>
 
 [Get started](getting-started/index.md){ .md-button .md-button--primary }
+[Download 2.0.0](https://github.com/Cloudslab/iQuantum/releases/tag/v2.0.0){ .md-button }
 [User guide](guide/index.md){ .md-button }
 [Concepts](concepts/index.md){ .md-button }
 [Research results](research/index.md){ .md-button }
@@ -21,7 +22,7 @@ experiment can provide.</p>
 </div>
 
 ```bash
-git clone --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
+git clone --branch v2.0.0 --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
 cd iQuantum2 && ./setup.sh          # setup.cmd on Windows: installs, builds and checks everything
 bin/iquantum2 gui                   # iQuantum2 Studio
 ```

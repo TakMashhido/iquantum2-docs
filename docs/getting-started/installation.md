@@ -1,14 +1,30 @@
 # Installation
 
-iQuantum2 installs natively, without Docker, in one of two ways: with an installer that includes everything, or from
-source, where one script per platform takes a fresh clone to a checked installation, including QPUTwin, the digital
-twins that come with iQuantum2. Maven need not be installed: the build uses the Maven Wrapper (`mvnw`).
+iQuantum2 installs natively, without Docker, in one of two ways:
 
-## Installers
+1. **[Installers](#option-1-installers)** for Windows, macOS and Linux that include everything. This is the quickest
+   way.
+2. **[From source](#option-2-from-source)**, where one script per platform takes a fresh clone to a checked
+   installation, including QPUTwin, the digital twins that come with iQuantum2. Maven need not be installed: the build
+   uses the Maven Wrapper (`mvnw`).
 
-The quickest way is an installer from the [releases page](https://github.com/Cloudslab/iQuantum/releases). Each one
-brings its own Java runtime, iQuantum2 Studio, the command-line launcher with all 114 examples, the scenarios, the IBM
-calibration data and QPUTwin, so nothing else needs to be installed.
+## Option 1: installers
+
+Download the installer for your system from the [iQuantum 2.0.0 release](https://github.com/Cloudslab/iQuantum/releases/tag/v2.0.0). Each one brings its own Java
+runtime, iQuantum2 Studio, the command-line launcher with all 114 examples, the scenarios, the IBM calibration data and
+QPUTwin, so nothing else needs to be installed.
+
+| System | Download |
+|---|---|
+| Windows 10 and 11 (x64) | [iQuantum-2.0.0-windows-x64.exe](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/iQuantum-2.0.0-windows-x64.exe) |
+| macOS, Apple Silicon (M1 and later) | [iQuantum-2.0.0-macos-arm64.dmg](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/iQuantum-2.0.0-macos-arm64.dmg) |
+| macOS, Intel | [iQuantum-2.0.0-macos-x64.dmg](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/iQuantum-2.0.0-macos-x64.dmg) |
+| Debian, Ubuntu (x64) | [iquantum_2.0.0_amd64.deb](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/iquantum_2.0.0_amd64.deb) |
+| Other Linux (x64) | [iQuantum-2.0.0-x86_64.AppImage](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/iQuantum-2.0.0-x86_64.AppImage) |
+
+The SHA-256 checksums of all five files are in [SHA256SUMS](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/SHA256SUMS); check a download with
+`sha256sum -c SHA256SUMS --ignore-missing` (Linux), `shasum -a 256 -c SHA256SUMS --ignore-missing` (macOS) or
+`Get-FileHash` (Windows).
 
 === "Windows"
     Run `iQuantum-2.0.0-windows-x64.exe`. It installs into `C:\Program Files\iQuantum2` and puts **iQuantum2 Studio**
@@ -51,19 +67,21 @@ The installers are not code-signed yet. On Windows, SmartScreen asks you to conf
 Run anyway**). On macOS, the first start is blocked once: open **System Settings → Privacy & Security** and click
 **Open Anyway** next to iQuantum2 Studio.
 
-To build iQuantum2 from source instead, use the setup script below.
+## Option 2: from source
 
-## One command
+Build iQuantum2 with a JDK 21 or newer, either with one command or by hand.
+
+### One command
 
 === "Linux, macOS, WSL2"
     ```bash
-    git clone --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
+    git clone --branch v2.0.0 --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
     cd iQuantum2
     ./setup.sh
     ```
 === "Windows"
     ```bat
-    git clone --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
+    git clone --branch v2.0.0 --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
     cd iQuantum2
     setup.cmd
     ```
@@ -112,11 +130,11 @@ script can be run again at any time: it only installs or rebuilds what is needed
     fixed, or point `QPUTWIN_URL` at a QPUTwin that is already running
     ([QPUTwin](../guide/qputwin.md#using-a-qputwin-elsewhere)).
 
-## Manual installation
+### Manual installation
 
 The same steps by hand, for systems the script does not cover or when you prefer to see each step.
 
-### 1. Install the tools
+#### 1. Install the tools
 
 | Tool | Version | Check with | Needed for |
 |---|---|---|---|
@@ -146,17 +164,17 @@ The same steps by hand, for systems the script does not cover or when you prefer
     winget install astral-sh.uv
     ```
 
-### 2. Get iQuantum2 with QPUTwin
+#### 2. Get iQuantum2 with QPUTwin
 
 ```bash
-git clone --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
+git clone --branch v2.0.0 --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
 cd iQuantum2
 ```
 
 QPUTwin is the `qputwin/` folder, a git submodule. If you cloned without `--recurse-submodules`, fetch it with
 `git submodule update --init qputwin`. The launcher also does this on first use.
 
-### 3. Build
+#### 3. Build
 
 ```bash
 ./mvnw clean install -DskipTests     # mvnw.cmd on Windows; plain mvn works too. Drop -DskipTests to run every test
@@ -166,7 +184,7 @@ The build makes one runnable jar with CloudSim 7, iQuantum2, the QPUTwin backend
 Studio and every example: `modules/iquantum-examples/target/iquantum2-2.0.0.jar`. The launcher builds it by itself
 on first use if it is missing.
 
-### 4. Install QPUTwin
+#### 4. Install QPUTwin
 
 ```bash
 bin/iquantum2 setup                 # Linux, macOS, WSL
@@ -176,7 +194,7 @@ bin\iquantum2 setup                 # Windows (cmd or PowerShell)
 `setup` creates QPUTwin's Python environment with `uv` (only its worker and orchestrator dependencies) and prints
 where it is. You can skip this step: the first run that needs a twin does it by itself.
 
-### 5. Check that everything works
+#### 5. Check that everything works
 
 ```bash
 bin/iquantum2 list                                 # every example
@@ -188,6 +206,9 @@ The `simulate` command writes `output/hybrid-pipeline/report.pdf`. `qputwin star
 orchestrator and keeps the twins running until you press `Ctrl+C`.
 
 ## Open the desktop application
+
+With an installer, open **iQuantum2 Studio** from the Start menu, Applications or the applications menu. From
+source:
 
 ```bash
 bin/iquantum2 gui
