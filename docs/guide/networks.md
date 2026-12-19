@@ -56,5 +56,7 @@ five-node mesh with three concurrent requests.
 
 1. Build a topology: `QuantumNetwork.repeaterChain(...)` or nodes and channels of your own.
 2. Wrap it in a `QuantumNetworkEntity` (or use `HybridSimulation.network(...)` to share the clock with clouds).
+   The seed of link attempts, swaps and purifications is the entity's constructor argument, or `n.seed(...)` on
+   the network side of `HybridSimulation` (default 1); in a scenario file it is the scenario's `seed`.
 3. Submit requests with the builder above and run the simulation.
 4. Read each request's rate, fidelity, delivered pairs, swaps, purifications and secret-key rate.

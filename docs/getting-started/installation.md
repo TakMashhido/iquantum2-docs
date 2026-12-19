@@ -10,7 +10,7 @@ iQuantum2 installs natively, without Docker, in one of two ways:
 
 ## Option 1: installers
 
-Download the installer for your system from the [iQuantum 2.0.0 release](https://github.com/Cloudslab/iQuantum/releases/tag/v2.0.0). Each one brings its own Java
+Download the installer for your system from the [iQuantum2 release](https://github.com/Cloudslab/iQuantum/releases/tag/v2.0.0) (version 2.0.0). Each one brings its own Java
 runtime, iQuantum2 Studio, the command-line launcher with all 114 examples, the scenarios, the IBM calibration data and
 QPUTwin, so nothing else needs to be installed.
 
@@ -75,13 +75,13 @@ Build iQuantum2 with a JDK 21 or newer, either with one command or by hand.
 
 === "Linux, macOS, WSL2"
     ```bash
-    git clone --branch v2.0.0 --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
+    git clone --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
     cd iQuantum2
     ./setup.sh
     ```
 === "Windows"
     ```bat
-    git clone --branch v2.0.0 --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
+    git clone --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
     cd iQuantum2
     setup.cmd
     ```
@@ -167,7 +167,7 @@ The same steps by hand, for systems the script does not cover or when you prefer
 #### 2. Get iQuantum2 with QPUTwin
 
 ```bash
-git clone --branch v2.0.0 --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
+git clone --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
 cd iQuantum2
 ```
 
@@ -250,6 +250,7 @@ the artifacts are in your local Maven repository.
 | `no JDK 21 or newer found` | The script found only an older Java or a JRE without `javac`. Accept the install, or install a JDK 21 and run the script again. |
 | `no terminal to ask; rerun with --yes` | The script runs without a terminal (for example in CI): add `--yes` to let it install prerequisites. |
 | `mvnw: Failed to fetch` | The first build downloads Maven from Maven Central: check the network or proxy, or install Maven and run `mvn install -DskipTests`. |
+| `No module named qputwin_worker` | The iQuantum2 folder was moved after QPUTwin was installed. iQuantum2 from `main` reinstalls QPUTwin by itself in that case; with the 2.0.0 release, delete `qputwin/.venv` and run `bin/iquantum2 setup`. |
 | `the bundled QPUTwin was not found` | Run `git submodule update --init qputwin` in the iQuantum2 folder, or the setup script. |
 | `QPUTwin at http://… does not run ionq_forte` | Your `QPUTWIN_URL` points at a QPUTwin without that twin: start its worker there, or unset `QPUTWIN_URL` so iQuantum2 starts its own. |
 | `iQuantum2 Studio needs a desktop` | You are on a server: use `bin/iquantum2 simulate` instead. |

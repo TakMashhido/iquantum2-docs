@@ -20,7 +20,7 @@ When a scenario, an example, Studio or your code asks for twins (`QPUTwinService
 
 1. If a QPUTwin answers at `QPUTWIN_URL` (default `http://localhost:8000`) with those twins online, it is used.
 2. Otherwise the bundled QPUTwin is installed with `uv` (by `./setup.sh` or on first use; again only when its lock
-   file changes) and started:
+   file changes or the iQuantum2 folder has moved) and started:
    one worker per twin and an orchestrator, on local ports. Their logs go to `output/qputwin/`.
 3. The processes stop when the program that started them exits.
 

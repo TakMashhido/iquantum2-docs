@@ -22,16 +22,16 @@ experiment can provide.</p>
 </div>
 
 ```bash
-git clone --branch v2.0.0 --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
+git clone --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
 cd iQuantum2 && ./setup.sh          # setup.cmd on Windows: installs, builds and checks everything
 bin/iquantum2 gui                   # iQuantum2 Studio
 ```
 
 <div class="iq-kpi" markdown>
-<div><b>16×</b><span>faster QNode placement than iQuantum at 1 000 QNodes, identical results</span></div>
+<div><b>95×</b><span>faster than iQuantum with 100 000 QTasks (16× at 1 000 QNodes), identical results</span></div>
 <div><b>1e-10</b><span>entanglement-swap fidelity error against an exact density matrix (SeQUeNCe: 0.25)</span></div>
 <div><b>550–13 000×</b><span>more protocol runs per second than QuNetSim, all within theory</span></div>
-<div><b>≈ PyMatching</b><span>single-core QEC throughput; 3–8× faster on 12 threads</span></div>
+<div><b>≈ PyMatching</b><span>single-core QEC throughput; 2–8× faster on 12 threads</span></div>
 </div>
 
 <figure markdown>

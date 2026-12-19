@@ -13,11 +13,11 @@ uv). They are skipped only when QPUTwin cannot be started.
 | Module | Tests |
 |---|---|
 | `cloudsim`, `cloudsim-examples` | CloudSim's own suites (167 and 13 tests), plus a test of the event-dispatch fix |
-| `iquantum` | 107 tests. Quantum communication: qubit engine, Cascade, Toeplitz hashing, Wegman–Carter, BB84 with and without attacks, E91, entanglement applications against closed forms, the QKD link on the clock. Security: authentication, PUF and money against binomial theory. Plus the iQuantum core and `HybridSimulation`. QEC: code validity; exhaustive decoding of every error up to weight (d−1)/2; Monte Carlo against exact results; threshold. Fault tolerance: retry, checkpoint, wait-for-repair, logical placement, reproducible random failures. Quantum networks: physics, routing, rates, cutoffs, purification, deadlines, contention, hybrid runs. |
+| `iquantum` | 109 tests. Quantum communication: qubit engine, Cascade, Toeplitz hashing (both algorithms give the same bits), Wegman–Carter, BB84 with and without attacks, E91, entanglement applications against closed forms, the QKD link on the clock. Security: authentication, PUF and money against binomial theory. Plus the iQuantum core and `HybridSimulation`. QEC: code validity; exhaustive decoding of every error up to weight (d−1)/2; Monte Carlo against exact results; threshold. Fault tolerance: retry, checkpoint, wait-for-repair, logical placement, reproducible random failures. Quantum networks: physics, routing, rates, cutoffs, purification, deadlines, contention, the network seed, hybrid runs. |
 | `iquantum-qputwin` | 18 tests: a stand-in server with recorded QPUTwin responses, and live tests (twin profiles, Bell states and a full simulation on every running twin, and the repetition code) on the bundled or configured QPUTwin |
-| `iquantum-report` | 12 tests: every shipped scenario parses; JSON input and errors named by path; pipeline stage order; reproducible placement across datacenters; attacked QKD blocks abort; failures are recovered and logical QTasks planned; every experiment type runs; the PDF is valid with every page, and the CSV and JSON hold every row |
+| `iquantum-report` | 14 tests: every shipped scenario parses; JSON input and errors named by path; pipeline stage order; reproducible placement across datacenters; the scenario seed reaches the network; `simulate` finds `.qasm` files next to the scenario; attacked QKD blocks abort; failures are recovered and logical QTasks planned; every experiment type runs; the PDF is valid with every page, and the CSV and JSON hold every row |
 | `iquantum-gui` | 2 tests: every shipped scenario survives the Studio builder unchanged (YAML → tables → YAML), and a scenario built in the tables is valid |
-| `iquantum-examples` | 38 tests, including the Studio tour: every example discovered by the launcher, CloudSim examples run through it, smoke runs of every new example, and the QPUTwin examples' message when QPUTwin cannot start |
+| `iquantum-examples` | 39 tests, including the Studio tour and the layout of an installed copy: every example discovered by the launcher, CloudSim examples run through it, smoke runs of every new example, and the QPUTwin examples' message when QPUTwin cannot start |
 
 `bin/iquantum2 run-all` runs every example end to end.
 
@@ -42,7 +42,7 @@ checks that every shipped scenario passes through Studio's builder unchanged.
 
 ## Every example
 
-`bin/iquantum2 run-all` runs each example in its own JVM and reports those that fail or log an exception: 112 of the
-113 run successfully (the Py4J gateway waits for a Python client and is skipped). The one failure is CloudSim's own
-`ContainerOverbooking`, which fails in upstream CloudSim too (README, *Known issues*).
+`bin/iquantum2 run-all` runs each example in its own JVM and reports those that fail or log an exception: all 113
+run successfully (the Py4J gateway waits for a Python client and is skipped). CloudSim's `ContainerOverbooking`,
+which also fails upstream, now runs: it had passed its loop index as the overbooking percentile.
 

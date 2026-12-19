@@ -19,3 +19,5 @@ Stim, PyMatching 2, Qiskit Aer and analytic theory. The [Reproducibility](reprod
 | Higgott, Gidney — *Sparse Blossom* (PyMatching 2) | Quantum 9, 1600 (2025) | E5, E6 |
 | Lo, Ma, Chen — decoy-state QKD; Ma, Qi, Zhao, Lo — finite-size decoy | PRL 94, 230504 (2005); PRA 72, 012326 (2005) | E7 |
 | Nguyen, Usman, Buyya — *QFaaS* | Future Generation Computer Systems 154 (2024) | positioning |
+| Hernández et al. — *Cross-platform benchmarking of GHZ-state generation* | arXiv:2611.14114 (2026) | twins against hardware |
+| Oralkhan, Zhaxalykov — *Hardware architecture effects on quantum algorithm performance* | arXiv:2601.05286 (2026) | twins against hardware |

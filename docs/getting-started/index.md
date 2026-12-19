@@ -4,7 +4,7 @@ iQuantum2 runs natively on Windows, macOS and Linux, without Docker. QPUTwin, th
 comes with it and starts by itself when a run needs a twin. There are two ways to install it.
 
 === "Installer"
-    Download the installer for your system from the [iQuantum 2.0.0 release](https://github.com/Cloudslab/iQuantum/releases/tag/v2.0.0). Each one includes a
+    Download the installer for your system from the [iQuantum2 release](https://github.com/Cloudslab/iQuantum/releases/tag/v2.0.0) (version 2.0.0). Each one includes a
     Java runtime, iQuantum2 Studio, all 114 examples and QPUTwin, so nothing else needs to be installed.
 
     | System | Download |
@@ -23,7 +23,7 @@ comes with it and starts by itself when a run needs a twin. There are two ways t
     checks the result:
 
     ```bash
-    git clone --branch v2.0.0 --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
+    git clone --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
     cd iQuantum2
     ./setup.sh          # Linux and macOS;  setup.cmd on Windows
     bin/iquantum2 gui   # iQuantum2 Studio

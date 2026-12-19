@@ -74,6 +74,7 @@ The same workload source is compiled against each toolkit; each configuration ru
 <figcaption>Wall time and peak heap against QTasks and QNodes (median of 5, min–max bars).</figcaption>
 </figure>
 
-iQuantum2 is slower below about 1 000 QTasks (JVM and engine start-up dominate) and faster above; the largest
-gain comes from making the lottery placement linear in the number of QNodes. Peak heap is measured before
+iQuantum2 is as fast or slower up to 1 000 QTasks (JVM and engine start-up dominate) and faster above: 95× with
+100 000 QTasks, where iQuantum's broker and scheduler search their QTask lists in quadratic time (iQuantum2 handles
+them in linear time since 19 December 2026), and 16× with 1 000 QNodes, from the linear lottery placement. Peak heap is measured before
 garbage collection, so it mostly reflects GC timing; [E9](stress.md) measures retained heap.

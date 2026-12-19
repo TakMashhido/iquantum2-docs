@@ -7,6 +7,15 @@ QuNetSim 0.1.3, Stim 1.16.0, PyMatching 2.4.0 and Qiskit 2.6.2 with Qiskit Aer 0
 - **Seeds** are fixed in every experiment; QEC results are identical for any number of threads.
 - **Environment**: each experiment records the CPU, Java and package versions it was measured with.
 - **Timing** varies between machines and runs; compare ratios measured on the same machine.
+- **Repeat run.** The whole suite was run again on the same machine 17 days later (19 December 2026). Every
+  deterministic output was identical and every statistical test passed again. Ratios of wall times changed by at
+  most 8 % (16.3× instead of 16.1× over iQuantum at 1 000 QNodes; 533–13 341× instead of 552–13 273× over
+  QuNetSim), except against PyMatching 2, which itself ran 8–35 % faster, so the single-thread ratio fell from
+  0.70–1.15× to 0.56–1.05×.
+- **After the speed fixes** of 19 December 2026 (linear QTask lists in the brokers and schedulers, Karatsuba
+  privacy amplification), E2 was measured again and the iQuantum comparisons give identical deterministic rows.
+- **Case studies** are reported as means over 30 or 50 seeds with 95 % confidence intervals in the paper; each
+  example below runs one seed of the same workload.
 
 The benchmark suite that compared iQuantum2 with the other tools is not part of the 2.0.0 release; the results on these
 pages are its recorded outputs. The case studies, by contrast, are examples that ship with
