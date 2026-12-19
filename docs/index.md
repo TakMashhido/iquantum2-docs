@@ -8,7 +8,7 @@ hide:
 
 # iQuantum2
 
-<p class="lead">A unified discrete-event toolkit for <b>cloud, quantum, networked and fault-tolerant quantum computing</b>.
+<p class="lead">An integrated toolkit with <b>multi-architecture, networking and fault-tolerance for next-generation quantum computing</b>.
 The successor of iQuantum on CloudSim&nbsp;7: one simulation clock for classical datacenters, QPUs, quantum
 networks and QKD links, with QPUTwin digital twins (bundled and started automatically) as backends and a ground-truth security audit that no physical
 experiment can provide.</p>

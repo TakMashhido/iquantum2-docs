@@ -8,8 +8,8 @@ repo_url: https://github.com/Cloudslab/iQuantum
 repo_name: Cloudslab/iQuantum
 edit_uri: ""
 site_description: >-
-  iQuantum2: a unified discrete-event toolkit for cloud, quantum, networked and fault-tolerant quantum computing,
-  with QPUTwin digital-twin backends, qubit-level quantum communication and security emulation, error correction,
+  iQuantum2: an integrated toolkit with multi-architecture, networking and fault-tolerance for next-generation
+  quantum computing, with QPUTwin digital-twin backends, qubit-level quantum communication and security emulation, error correction,
   and a ground-truth security audit. The successor of iQuantum, on CloudSim 7.
 dev_addr: 127.0.0.1:8089
 copyright: "© 2026 Koustav Kumar Mondal · Apache-2.0"
