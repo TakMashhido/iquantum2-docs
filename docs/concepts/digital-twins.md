@@ -35,6 +35,8 @@ The twins were checked at two levels.
 The twins do **not** predict the absolute fidelity of a run on hardware: the difference ranges from −0.18 to +0.61.
 The twins built from IBM's per-qubit snapshots are optimistic, the twin built from Emerald's nominal medians (3 %
 readout error against 1.24 % measured) is pessimistic, and Ankaa-3's measured GHZ states had almost no fidelity
-left at six qubits. The twins do keep the order of the two IBM devices (Heron r3 ahead of Nighthawk at 16 and 19
-qubits, as on hardware). Read a twin's counts, fidelity and hardware time as a prediction of the device's calibrated
+left at six qubits. The twins keep the order of the two IBM devices (Heron r3 ahead of Nighthawk at 16 and 19
+qubits, as on hardware) but not the order across vendors: on hardware Emerald equals Heron r3 at 16 qubits and beats
+Nighthawk at 16 and 19, while the twins rank it last. Choosing a device by twin fidelity would have picked Nighthawk
+over Emerald, the opposite of what the hardware measured. Read a twin's counts, fidelity and hardware time as a prediction of the device's calibrated
 model: what a scheduler can know before it runs a job, not a forecast of one hardware run.

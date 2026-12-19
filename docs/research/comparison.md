@@ -12,7 +12,8 @@ fidelity with that model, fed with the CLOPS estimated from each twin's calibrat
 fidelity at 20 layers, which the attribute model cannot provide.</figcaption>
 </figure>
 
-The model misjudges hardware time by up to 6.7× too long and 3.7× too short (median error a factor of 1.8). It ignores
+The model departs from the twins' estimates by up to 6.7× too long and 3.7× too short (median factor 1.8). Both are
+models, so this is its error relative to each device's calibration, not to a measured run. It ignores
 circuit width (IonQ Forte: 2.9 s for 2 qubits, 14.4 s for 10 at five layers) and fixed per-job cost (IBM Nighthawk
 takes about 4.0 s for every task; the model predicts 2.2–26.7 s). The twins report Hellinger fidelities from 0.9999
 down to 0.26.
