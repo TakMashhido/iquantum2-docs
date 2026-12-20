@@ -21,11 +21,55 @@ experiment can provide.</p>
 
 </div>
 
+## Install iQuantum2 { #install }
+
+Pick your system. Each installer includes a Java runtime, iQuantum2 Studio, all 114 examples and QPUTwin.
+
+<div class="iq-os-grid" markdown>
+<div class="iq-os iq-os--windows" markdown>
+### :fontawesome-brands-windows: Windows
+<p class="iq-os-sub">Windows 10 and 11, x64</p>
+
+[:material-download: Download .exe](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/iQuantum-2.0.0-windows-x64.exe){ .md-button .md-button--primary }
+
+1. Run the installer. If SmartScreen asks, choose **More info → Run anyway**.
+2. Open **iQuantum2 Studio** from the Start menu.
+</div>
+<div class="iq-os iq-os--macos" markdown>
+### :fontawesome-brands-apple: macOS
+<p class="iq-os-sub">Apple Silicon (M1 and later) or Intel</p>
+
+[:material-download: Apple Silicon .dmg](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/iQuantum-2.0.0-macos-arm64.dmg){ .md-button .md-button--primary }
+[:material-download: Intel .dmg](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/iQuantum-2.0.0-macos-x64.dmg){ .md-button }
+
+1. Open the file and drag **iQuantum2 Studio** to Applications.
+2. Start it. If macOS blocks it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+</div>
+<div class="iq-os iq-os--debian" markdown>
+### :fontawesome-brands-ubuntu: Ubuntu and Debian
+<p class="iq-os-sub">x64, installed with apt</p>
+
+[:material-download: Download .deb](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/iquantum_2.0.0_amd64.deb){ .md-button .md-button--primary }
+
 ```bash
-git clone --recurse-submodules https://github.com/Cloudslab/iQuantum.git iQuantum2
-cd iQuantum2 && ./setup.sh          # setup.cmd on Windows: installs, builds and checks everything
-bin/iquantum2 gui                   # iQuantum2 Studio
+sudo apt install ./iquantum_2.0.0_amd64.deb
+iquantum2-studio
 ```
+</div>
+<div class="iq-os iq-os--linux" markdown>
+### :fontawesome-brands-linux: Other Linux
+<p class="iq-os-sub">x64, one file that runs without installing</p>
+
+[:material-download: Download .AppImage](https://github.com/Cloudslab/iQuantum/releases/download/v2.0.0/iQuantum-2.0.0-x86_64.AppImage){ .md-button .md-button--primary }
+
+```bash
+chmod +x iQuantum-2.0.0-x86_64.AppImage
+./iQuantum-2.0.0-x86_64.AppImage
+```
+</div>
+</div>
+
+Want to install from source instead? See [Installation from source](getting-started/installation.md#option-2-from-source).
 
 <div class="iq-kpi" markdown>
 <div><b>95×</b><span>faster than iQuantum with 100 000 QTasks (16× at 1 000 QNodes), identical results</span></div>

@@ -45,3 +45,20 @@
 .md-typeset .iq-badge { display: inline-block; font-size: .62rem; font-weight: 600; letter-spacing: .08em;
   text-transform: uppercase; padding: .1rem .45rem; border-radius: 4px; border: 1px solid var(--md-accent-fg-color);
   color: var(--md-accent-fg-color); margin-right: .3rem; }
+/* home page: one installer card per system */
+.md-typeset .iq-os-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 1.2rem 0; }
+.md-typeset .iq-os { --iq-os: var(--md-primary-fg-color); border: 1px solid var(--iq-border); border-top: 3px solid var(--iq-os);
+  border-radius: 12px; padding: 1rem 1.2rem; background: var(--iq-surface); }
+.md-typeset .iq-os--windows { --iq-os: #0078d4; }
+.md-typeset .iq-os--macos { --iq-os: #8e8e93; }
+.md-typeset .iq-os--debian { --iq-os: #e95420; }
+.md-typeset .iq-os--linux { --iq-os: #d9a400; }
+.md-typeset .iq-os h3 { margin: 0; font-size: 1rem; }
+.md-typeset .iq-os h3 .twemoji { color: var(--iq-os); margin-right: .25rem; --md-icon-size: 1.4em; }
+.md-typeset .iq-os p.iq-os-sub { margin: .1rem 0 .7rem; font-size: .72rem; color: var(--md-default-fg-color--light); }
+.md-typeset .iq-os .md-button { margin: 0 .35rem .4rem 0; padding: .4rem .9rem; font-size: .74rem; border-radius: 8px; }
+.md-typeset .iq-os p { margin: 0; }
+.md-typeset .iq-os ol { margin-top: .5rem; margin-bottom: 0; font-size: .74rem; }
+.md-typeset .iq-os .highlight { margin: .5rem 0 0; }
+.md-typeset .iq-os .highlight pre { margin: 0; }
+@media screen and (max-width: 44.9375em) { .md-typeset .iq-os-grid { grid-template-columns: minmax(0, 1fr); } }
