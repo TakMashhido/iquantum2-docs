@@ -1,5 +1,8 @@
 # Successor validation
 
+iQuantum2 supports the full CloudSim 7 engine and everything in iQuantum: all 83 CloudSim 7 examples and all 14
+iQuantum examples run in it. This page compares it with iQuantum.
+
 ## E1 — iQuantum2 reproduces iQuantum
 
 Every example the two toolkits share is run in both. Deterministic examples must match row by row (only the
@@ -36,32 +39,27 @@ With the corrected rule they hold the tickets their attributes earn. In `iQuantu
 8 %. In `iQuantumHybridExample4` the QTasks move to different QNodes, but the makespan does not change: it is the
 same in every run of both toolkits, so it does not depend on this placement. Exact reproduction of iQuantum remains available through the legacy mode.
 
-## Results published with iQuantum
+## Cloud-edge workloads
 
-The iQuantum paper (Nguyen, Usman and Buyya, *Software: Practice and Experience* 54(6), 2024) reports a sample
-simulation and a cloud-edge performance evaluation. Both were re-run.
+The two toolkits are compared on the cloud-edge infrastructure that ships with both (`iQuantumHybridExample4`): five
+27-qubit edge QNodes and six 127-qubit cloud QNodes, with lottery backend selection and space-shared QNodes. Four MQT
+Bench workload sets of 298, 1 133, 5 818 and 7 315 QTasks ran five times in each toolkit, with iQuantum2 in legacy
+mode. The table gives medians as iQuantum / iQuantum2; completion and cumulative QPU time are in simulated hours:
 
-**Sample simulation.** Two QTasks (100 layers and 4 000 shots; 50 layers and 1 000 shots) on an `ibmq_oslo` QNode
-with quantum volume 32 and 2 600 CLOPS. The paper's event log reports completions at 153.86 s and 173.09 s;
-iQuantum2 reproduces both exactly.
+| Set | QTasks | Wall (s) | Memory (MB) | Completion (h) | QPU (h) |
+|---|---|---|---|---|---|
+| 1 | 298 | 0.37 / 0.43 | 141 / 146 | 25.1 / 25.0 | 62.5 / 62.8 |
+| 2 | 1 133 | 0.55 / 0.58 | 214 / 203 | 234.8 / 231.0 | 538.1 / 547.6 |
+| 3 | 5 818 | 4.05 / 3.77 | 604 / 588 | 17 613 / 17 613 | 17 613 / 17 613 |
+| 4 | 7 315 | 4.24 / 3.86 | 581 / 586 | 17 613 / 17 613 | 18 530 / 18 537 |
 
-**Cloud-edge performance evaluation.** Five 27-qubit edge QNodes and six 127-qubit cloud QNodes, lottery backend
-selection and space-shared QNodes, on four MQT Bench workload sets. The scenario ships with both toolkits
-(`iQuantumHybridExample4`), with revised versions of the sets (298, 1 133, 5 818 and 7 315 QTasks). Each set ran five
-times in each toolkit (medians; completion and cumulative QPU time in simulated hours):
+Completion and QPU times agree within the spread of the unseeded lottery. iQuantum2 is slightly slower on the two
+small sets, where the start-up of its larger engine dominates, and 7 to 9 % faster on the two large ones.
 
-| Set | Published | iQuantum wall (s) | iQuantum MB | iQuantum2 wall (s) | iQuantum2 MB | Completion (h) | QPU (h) |
-|---|---|---|---|---|---|---|---|
-| 1 | 0.5–1 s, 117.8 MB | 0.37 | 141 | 0.43 | 146 | 25.1 / 25.0 | 62.5 / 62.8 |
-| 2 | 0.5–1 s, 241.6 MB | 0.55 | 214 | 0.58 | 203 | 234.8 / 231.0 | 538.1 / 547.6 |
-| 3 | – | 4.05 | 604 | 3.77 | 588 | 17 613 / 17 613 | 17 613 / 17 613 |
-| 4 | about 8 s, 910.95 MB | 4.24 | 581 | 3.86 | 586 | 17 613 / 17 613 | 18 530 / 18 537 |
-
-The two toolkits agree within the spread of the unseeded lottery. The re-run also shows two effects that the
-published evaluation could not: the corrected lottery shortens Sets 1 and 2 by 28 % and 21 %, and on Sets 3 and 4 the
-completion time equals the cumulative QPU time because the shipped scenario gives all six cloud QNodes one scheduler
-instance. With one scheduler per QNode, iQuantum2 finishes Sets 3 and 4 in 4 164.0 and 4 068.2 h, 4.2 and 4.3 times
-sooner.
+The comparison also shows two effects. The corrected lottery shortens Sets 1 and 2 by 28 % and 21 %. On Sets 3 and 4
+the completion time equals the cumulative QPU time, because the shipped scenario gives all six cloud QNodes one
+scheduler instance. With one scheduler per QNode and the corrected lottery, iQuantum2 finishes Sets 3 and 4 in 4 164.0
+and 4 068.2 h, 4.2 and 4.3 times sooner.
 
 ## E2 — scalability
 
