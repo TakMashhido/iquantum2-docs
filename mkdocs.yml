@@ -4,6 +4,7 @@
 #   mkdocs build      # static site in ./site
 site_name: iQuantum2
 site_url: https://koustavmondal.com/iquantum2-docs/
+site_author: Koustav Kumar Mondal
 repo_url: https://github.com/Cloudslab/iQuantum
 repo_name: Cloudslab/iQuantum
 edit_uri: ""
@@ -16,6 +17,7 @@ copyright: "© 2026 Koustav Kumar Mondal · Apache-2.0"
 
 theme:
   name: material
+  custom_dir: overrides                 # SEO: Open Graph cards and schema.org data (overrides/main.html)
   language: en
   font:
     text: Inter
@@ -109,6 +111,16 @@ markdown_extensions:
 
 extra:
   generator: false
+  seo:                                  # read by overrides/main.html
+    image: assets/social-card.jpg
+    image_alt: iQuantum2, a toolkit that simulates quantum clouds, quantum networks, QKD and fault tolerance on one CloudSim 7 clock
+    app:
+      category: DeveloperApplication
+      os: Windows, macOS, Linux (installers, or Java 21+)
+      license: Apache-2.0
+      about: https://koustavmondal.com/apps/iquantum2/
+      download: https://github.com/Cloudslab/iQuantum/releases/latest
+      keywords: iQuantum2, iQuantum, quantum cloud simulator, quantum computing simulation, CloudSim, discrete-event simulation, quantum networks, quantum repeaters, QKD, BB84, E91, quantum error correction, surface code, fault tolerance, QPUTwin, digital twin
   social:
     - icon: material/email
       link: mailto:contact@koustavmondal.com

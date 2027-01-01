@@ -1,4 +1,8 @@
 ---
+title: "iQuantum2: Quantum Cloud and Network Simulator on CloudSim 7"
+description: >-
+  iQuantum2 simulates quantum clouds, multi-architecture QPUs, quantum networks, QKD and fault tolerance on one
+  CloudSim 7 clock, with QPUTwin digital twins. Open source, with installers for Windows, macOS and Linux.
 hide:
   - navigation
   - toc
@@ -18,6 +22,7 @@ experiment can provide.</p>
 [User guide](guide/index.md){ .md-button }
 [Concepts](concepts/index.md){ .md-button }
 [Research results](research/index.md){ .md-button }
+[Read the paper](https://arxiv.org/abs/2612.49403){ .md-button }
 
 </div>
 
